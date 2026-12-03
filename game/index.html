@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172b3d">
+  <title>HUJAN HURUF — Letter Rain</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="menu" class="screen menu-screen">
+      <div class="sky-art" aria-hidden="true">
+        <div class="moon"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="town town-back"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="town town-front"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rain rain-a"></div><div class="rain rain-b"></div><div class="rain rain-c"></div>
+        <div class="glow-word">A B C</div>
+      </div>
+      <div class="menu-content">
+        <div class="eyebrow"><span class="sun-dot"></span> EVENING FORECAST · WORDS INCOMING</div>
+        <div class="title-lockup"><span class="title-small">HUJAN</span><h1>HURUF</h1><span class="title-english">LETTER RAIN</span></div>
+        <p class="one-rule">Letters rain down — type a real word with the letters on screen to clear them before the pile touches the sky.</p>
+        <div class="menu-instructions">
+          <div class="instruction"><span class="step">01</span><div><b>CHASE THE COMBO</b><small>Clean clears build x2 · x3 · x5. A miss drops you to x1.</small></div><span class="combo-sample">x5</span></div>
+          <div class="instruction"><span class="step">02</span><div><b>GRAB THE POWER LETTERS</b><small><i class="gold-word">GOLDEN</i> clears its lane · <i class="ice-word">FREEZE</i> buys 5 seconds.</small></div><span class="power-sample"><b>G</b><i>F</i></span></div>
+          <div class="instruction"><span class="step">03</span><div><b>BEAT THE SKY LINE</b><small>Speed rises every level. A red pulse means danger — clear fast.</small></div><span class="danger-sample">!</span></div>
+        </div>
+        <div class="controls"><span><kbd>TYPE</kbd> spell</span><span><kbd>ENTER</kbd> clear</span><span><kbd>BACKSPACE</kbd> edit</span><span><kbd>P</kbd> pause</span></div>
+        <button id="startBtn" class="primary-btn">Start the forecast <span>↗</span></button>
+      </div>
+      <div class="cover-caption"><span>01 / LETTER WEATHER</span><span>WORDS MAKE LIGHT</span></div>
+    </section>
+
+    <section id="play" class="screen play-screen hidden">
+      <div class="play-sky" aria-hidden="true"><div class="play-moon"></div><div class="horizon"></div><div class="silhouette"></div><div class="stars">✦　·　✧　　 ·　✦</div></div>
+      <header class="game-topbar"><div class="brand"><span class="brand-icon">☂</span><span>HUJAN <b>HURUF</b><small>LETTER RAIN</small></span></div><div class="top-readouts"><div class="readout score-readout"><span>SCORE</span><b id="score">0000</b></div><div class="readout speed-readout"><span>SPEED</span><b id="speedLevel">Lv 1</b></div><div class="readout combo-readout"><span>COMBO</span><b id="combo">×1</b></div><button id="pauseBtn" class="pause-btn">Ⅱ <span>Pause</span></button></div></header>
+      <section id="comboPanel" class="combo-panel"><div class="combo-head"><span>STREAK METER</span><b id="comboLabel">KEEP CLEARING</b></div><div class="combo-track"><div id="comboMeter" class="combo-fill"></div></div><div class="combo-note">Clean words make the multiplier climb to <strong>×5</strong></div></section>
+      <section class="rain-arena">
+        <div class="arena-label"><span>01 · LETTER LANES</span><span id="rainRate">RAIN · 1.2 SEC</span></div>
+        <div class="danger-line"><span>SKY LINE</span></div><div id="dangerAlert" class="danger-alert">DANGER!</div>
+        <div id="columns" class="columns" aria-label="seven falling letter columns"></div>
+        <div class="column-numbers"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div>
+        <div class="forecast-foot"><span>LETTERS CLEARED <b id="cleared">00</b></span><span id="freezeStatus">TYPE A WORD TO MAKE LIGHT</span></div>
+      </section>
+      <section class="word-dock">
+        <div class="dock-caption"><span>YOUR WORD</span><span id="wordHint">3+ letters · letters must be on screen</span></div>
+        <div id="wordBar" class="word-bar"><span id="placeholder" class="placeholder">type your word…</span><span id="typedWord"></span><span class="cursor"></span></div>
+        <div class="dock-bottom"><div id="feedback" class="feedback">Words in the rain become light.</div><button id="submitBtn" class="submit-btn">CLEAR <span>↵</span></button></div>
+      </section>
+      <div id="bonusBanner" class="bonus-banner hidden">LONG WORD! <b>+50</b></div><div id="dramaFlash" class="drama-flash hidden"></div><div id="scorePopup" class="score-popup hidden">+180!</div><div id="speedFlash" class="speed-flash hidden">SPEED UP!</div>
+    </section>
+
+    <section id="pause" class="screen pause-layer hidden"><div class="pause-card"><span class="eyebrow">FORECAST PAUSED</span><h2>Let the rain wait.</h2><p>Your letters are safe for a moment.</p><div class="pause-actions"><button id="resumeBtn" class="primary-btn">Back to the rain <span>→</span></button><button id="restartBtn" class="secondary-btn">Restart forecast</button></div></div></section>
+
+    <section id="end" class="screen end-screen hidden">
+      <div class="end-sky" aria-hidden="true"><div class="end-moon"></div><div class="end-town"></div><div class="end-rain">·　✦　·　✧　·</div></div>
+      <div class="end-content"><div class="eyebrow"><span class="sun-dot"></span> FORECAST COMPLETE</div><h1>The rain<br><em>cleared.</em></h1><p id="endMessage">You kept the town glowing.</p>
+        <div class="results-card"><div class="receipt-title"><span>HUJAN HURUF</span><span>EVENING REPORT</span></div><div class="final-score"><small>FINAL SCORE</small><strong id="finalScore">0000</strong></div><div class="result-grid"><div><small>WORDS CLEARED</small><b id="finalWords">0</b></div><div><small>LONGEST WORD</small><b id="finalLongest">—</b></div><div><small>BEST COMBO</small><b id="finalCombo">×1</b></div><div><small>LETTERS CLEARED</small><b id="finalLetters">0</b></div></div></div>
+        <button id="againBtn" class="primary-btn">Play again <span>↻</span></button><button id="menuBtn" class="text-btn">Back to the forecast</button>
+      </div>
+      <div class="end-caption">THE TOWN GLOWS A LITTLE BRIGHTER</div>
+    </section>
+  </main>
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
